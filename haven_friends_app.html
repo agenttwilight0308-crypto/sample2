@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haven — Where friendships feel at home</title>
+<style>
+:root{
+  --bg:#080b16; --panel:rgba(20,25,43,.72); --panel2:rgba(255,255,255,.055);
+  --text:#f7f8ff; --muted:#a8aec2; --accent:#9b8cff; --accent2:#69d9ff;
+  --line:rgba(255,255,255,.09); --shadow:0 24px 80px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:
+radial-gradient(circle at 15% 10%,rgba(126,105,255,.22),transparent 32%),
+radial-gradient(circle at 85% 20%,rgba(60,211,255,.13),transparent 28%),var(--bg);
+color:var(--text);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30%;background:radial-gradient(circle,rgba(155,140,255,.07),transparent 35%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(7%,5%) scale(1.08)}}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:rgba(8,11,22,.7);backdrop-filter:blur(20px)}
+.navbar{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:850;letter-spacing:-.8px}.logo i{font-style:normal;color:var(--accent)}
+.navlinks{display:flex;gap:6px}.navlinks button{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:11px;transition:.25s}
+.navlinks button:hover,.navlinks button.active{color:#fff;background:var(--panel2)}
+.user{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#8c7cff,#4fd5ff);box-shadow:0 0 28px rgba(128,112,255,.25)}
+.page{display:none;min-height:calc(100vh - 72px);padding:44px 0}.page.active{display:block;animation:enter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{min-height:620px;display:grid;place-items:center;text-align:center;position:relative}
+.hero-orb{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,rgba(139,123,255,.26),transparent 65%);filter:blur(8px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.13);opacity:.7}}
+.hero-content{position:relative;max-width:800px}.eyebrow{color:#b8adff;font-weight:750;letter-spacing:.13em;text-transform:uppercase;font-size:12px;margin-bottom:18px}
+h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-4px;margin-bottom:24px}
+.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:650px;margin:auto}
+.ctas{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.primary,.secondary{border-radius:14px;padding:14px 20px;border:1px solid var(--line);transition:.25s}
+.primary{background:linear-gradient(135deg,#8f7cff,#6d5cff);color:white;box-shadow:0 15px 40px rgba(110,92,255,.25)}
+.secondary{background:var(--panel2);color:#fff}.primary:hover,.secondary:hover{transform:translateY(-3px)}
+.section{margin-top:28px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.section-title h2{font-size:25px;letter-spacing:-.7px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);transition:transform .28s,background .28s}
+.card:hover{transform:translateY(-5px);background:rgba(255,255,255,.09)}
+.cardtop{display:flex;gap:12px;align-items:center}.bigavatar{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:20px;font-weight:850;background:linear-gradient(135deg,#8d7cff,#52d4ff)}
+.name{font-weight:800}.status{font-size:12px;color:#7edcb0;margin-top:4px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.tag{padding:6px 9px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;color:#c1c6d5;font-size:11px}
+.action{width:100%;padding:10px;border-radius:11px;border:1px solid rgba(155,140,255,.25);background:rgba(155,140,255,.1);color:#c8c1ff;font-weight:750}.action.connected{background:rgba(84,215,150,.1);color:#80e4ae;border-color:rgba(84,215,150,.2)}
+.search{background:var(--panel2);border:1px solid var(--line);color:white;padding:12px 14px;border-radius:12px;outline:0;width:230px}.search:focus{border-color:#8f7cff}
+.profile{display:grid;grid-template-columns:270px 1fr;gap:18px}.profilebox,.contentbox{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px}.profilebox{text-align:center}.profilephoto{width:110px;height:110px;border-radius:32px;display:grid;place-items:center;margin:0 auto 16px;font-size:38px;font-weight:900;background:linear-gradient(135deg,#927dff,#52d7ff)}
+.statrow{display:flex;justify-content:space-around;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.stat strong{display:block}.stat span{font-size:11px;color:var(--muted)}
+.messages{display:grid;grid-template-columns:280px 1fr;min-height:560px}.people{border-right:1px solid var(--line);padding-right:16px}.conversation{padding-left:22px;display:flex;flex-direction:column}.bubble{max-width:65%;padding:12px 15px;border-radius:16px;margin:7px 0;background:rgba(255,255,255,.07);color:#dfe2ed}.bubble.me{margin-left:auto;background:linear-gradient(135deg,#6d5cff,#8878ff)}.message-input{margin-top:auto;display:flex;gap:8px}.message-input input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);color:white;border-radius:12px;padding:12px;outline:0}
+.settings{display:grid;grid-template-columns:230px 1fr;gap:18px}.settingnav button{width:100%;text-align:left;padding:12px;border:0;background:transparent;color:var(--muted);border-radius:10px}.settingnav button.active,.settingnav button:hover{background:var(--panel2);color:white}.setting{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.toggle{width:46px;height:26px;border-radius:30px;border:0;background:#34394c;position:relative}.toggle:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}.toggle.on{background:#7566ff}.toggle.on:after{left:23px}
+@media(max-width:760px){.navlinks{display:none}.profile,.messages,.settings{grid-template-columns:1fr}.people{border-right:0;border-bottom:1px solid var(--line);padding:0 0 15px}.conversation{padding:18px 0 0}h1{letter-spacing:-2.5px}.search{width:150px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <div class="logo">hav<span>e</span>n</div>
+  <nav class="navlinks">
+    <button class="active" data-page="home">Home</button><button data-page="discover">Discover</button><button data-page="friends">Friends</button><button data-page="messages">Messages</button><button data-page="settings">Settings</button>
+  </nav>
+  <div class="user"><div class="avatar">H</div>Harish</div>
+</div></header>
+
+<main class="container">
+<section id="landing" class="page">
+  <div class="hero"><div class="hero-orb"></div><div class="hero-content">
+    <div class="eyebrow">A calmer way to connect</div><h1>Where friendships feel at home.</h1>
+    <p>A peaceful digital space to discover people, stay close to friends, create private circles, and share the moments that matter.</p>
+    <div class="ctas"><button class="primary" onclick="show('home')">Start Connecting</button><button class="secondary" onclick="show('discover')">Explore</button></div>
+  </div></div>
+</section>
+
+<section id="home" class="page active">
+  <div class="section-title"><div><div class="eyebrow">Welcome back</div><h2>Your circle, your space.</h2></div></div>
+  <div class="grid">
+    <div class="card"><div class="eyebrow">Today</div><h2>3 friends are online</h2><p class="muted" style="margin-top:8px">A quiet moment might be the perfect time to say hello.</p></div>
+    <div class="card"><div class="eyebrow">Suggested</div><h2>6 new people</h2><p class="muted" style="margin-top:8px">Based on interests you might share.</p></div>
+    <div class="card"><div class="eyebrow">Your space</div><h2>2 upcoming hangouts</h2><p class="muted" style="margin-top:8px">Weekend Crew meets Saturday.</p></div>
+  </div>
+  <div class="section"><div class="section-title"><h2>Friends nearby in your circle</h2><button class="secondary" onclick="show('friends')">View all</button></div><div class="grid" id="homeGrid"></div></div>
+</section>
+
+<section id="discover" class="page">
+  <div class="section-title"><div><div class="eyebrow">Explore</div><h2>Find people you might click with.</h2></div><input class="search" id="search" placeholder="Search interests..." oninput="renderDiscover()"></div>
+  <div class="grid" id="discoverGrid"></div>
+</section>
+
+<section id="friends" class="page">
+  <div class="section-title"><div><div class="eyebrow">Your people</div><h2>My friends</h2></div></div><div class="grid" id="friendsGrid"></div>
+</section>
+
+<section id="messages" class="page">
+  <div class="section-title"><div><div class="eyebrow">Private space</div><h2>Messages</h2></div></div>
+  <div class="contentbox messages"><div class="people" id="peopleList"></div><div class="conversation"><div><h3 id="chatName">Maya</h3><p class="muted" style="margin-top:4px">Online now</p></div><div style="margin-top:24px"><div class="bubble">Hey! How's your day going?</div><div class="bubble me">Pretty good. This new space feels peaceful.</div><div class="bubble">I know! Want to plan a weekend hangout?</div></div><div class="message-input"><input placeholder="Write a message..." id="msg"><button class="primary" onclick="sendMessage()">Send</button></div></div></div>
+</section>
+
+<section id="settings" class="page">
+  <div class="section-title"><div><div class="eyebrow">Personalize</div><h2>Settings</h2></div></div>
+  <div class="contentbox">
+    <div class="setting"><div><strong>Peaceful animations</strong><p class="muted">Keep transitions soft and fluid.</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+    <div class="setting"><div><strong>Online status</strong><p class="muted">Let friends know when you're around.</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+    <div class="setting"><div><strong>Read receipts</strong><p class="muted">Show when you've read messages.</p></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+    <div class="setting"><div><strong>Reduced motion</strong><p class="muted">Use fewer animations for accessibility.</p></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+  </div>
+</section>
+</main>
+
+<script>
+const people=[
+{name:"Maya",i:"M",status:"Online now",tags:["Music","Art"],connected:true},
+{name:"Arjun",i:"A",status:"Online now",tags:["Gaming","Tech"],connected:true},
+{name:"Sofia",i:"S",status:"Online 10m ago",tags:["Travel","Books"],connected:false},
+{name:"Daniel",i:"D",status:"Online 1h ago",tags:["Movies","Football"],connected:true},
+{name:"Nila",i:"N",status:"Online now",tags:["Photography","Music"],connected:true},
+{name:"Ryan",i:"R",status:"Online 25m ago",tags:["Coding","Games"],connected:false}
+];
+function card(p){return `<article class="card"><div class="cardtop"><div class="bigavatar">${p.i}</div><div><div class="name">${p.name}</div><div class="status">${p.status}</div></div></div><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><button class="action ${p.connected?'connected':''}" onclick="toggle('${p.name}')">${p.connected?'✓ Connected':'Add friend'}</button></article>`}
+function render(){document.getElementById("homeGrid").innerHTML=people.filter(p=>p.connected).slice(0,4).map(card).join("");document.getElementById("friendsGrid").innerHTML=people.filter(p=>p.connected).map(card).join("");renderDiscover();document.getElementById("peopleList").innerHTML=people.filter(p=>p.connected).map(p=>`<button class="action" style="margin-bottom:8px;text-align:left" onclick="document.getElementById('chatName').textContent='${p.name}'">${p.name}<small style="display:block;color:#7edcb0">${p.status}</small></button>`).join("")}
+function renderDiscover(){let q=(document.getElementById("search")?.value||"").toLowerCase();document.getElementById("discoverGrid").innerHTML=people.filter(p=>p.name.toLowerCase().includes(q)||p.tags.some(t=>t.toLowerCase().includes(q))).map(card).join("")}
+function toggle(name){let p=people.find(x=>x.name===name);p.connected=!p.connected;render()}
+function show(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".navlinks button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".navlinks button").forEach(b=>b.onclick=()=>show(b.dataset.page));
+function sendMessage(){let x=document.getElementById("msg");if(x.value.trim()){let d=document.createElement("div");d.className="bubble me";d.textContent=x.value;document.querySelector(".conversation>div:nth-child(2)").appendChild(d);x.value=""}}
+render();
+</script>
+</body>
+</html>
